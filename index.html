@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Explorer for Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="math-area">
+            <h1>🧠 Math Explorer</h1>
+            
+            <div class="controls-group">
+                <div class="control-item">
+                    <label for="difficulty">Level:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy (1-10)</option>
+                        <option value="medium">Medium (1-50)</option>
+                        <option value="hard">Hard (1-100)</option>
+                    </select>
+                </div>
+
+                <div class="control-item">
+                    <button class="op-btn active" data-op="+" onclick="selectOperator(this, '+')">+</button>
+                    <button class="op-btn" data-op="-" onclick="selectOperator(this, '-')">-</button>
+                    <button class="op-btn" data-op="×" onclick="selectOperator(this, '×')">×</button>
+                    <button class="op-btn" data-op="÷" onclick="selectOperator(this, '÷')">÷</button>
+                </div>
+            </div>
+            
+            <button class="new-problem-btn" onclick="generateQuestion()">Generate New Problem</button>
+
+            <div class="problem-box">
+                <div id="question" class="question">Click to start!</div>
+                
+                <div class="answer-row">
+                    <input type="number" id="userAnswer" placeholder="Enter Answer" aria-label="Your Answer">
+                    <button onclick="checkAnswer()">Check</button>
+                </div>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div class="score-area">
+                <p>Correct Streak: <span id="streakCount">0</span></p>
+            </div>
+
+        </div>
+
+        <div class="rough-work-area">
+            <h2>✏️ Rough Work</h2>
+            <canvas id="roughCanvas"></canvas>
+            <button onclick="clearCanvas()">Clear</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
